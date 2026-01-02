@@ -6,7 +6,7 @@
   <title>Error - Sleepover</title>
 </svelte:head>
 
-<div class="error-container">
+<div class="error-container card">
   <h1>{$page.status}</h1>
   <p>{$page.error?.message || 'Something went wrong'}</p>
   <a href="/" class="btn btn-primary">Go Home</a>
@@ -16,6 +16,8 @@
   .error-container {
     text-align: center;
     padding: var(--space-2xl);
+    max-width: 500px;
+    margin: var(--space-2xl) auto;
   }
 
   h1 {

@@ -19,10 +19,10 @@
   }
 
   function getScoreColor(s: number): string {
-    if (s >= 85) return '#22c55e';
-    if (s >= 70) return '#eab308';
-    if (s >= 50) return '#f97316';
-    return '#ef4444';
+    if (s >= 85) return '#4ade80';
+    if (s >= 70) return '#facc15';
+    if (s >= 50) return '#fb923c';
+    return '#f87171';
   }
 
   function getRankEmoji(rank: number): string {
@@ -38,20 +38,25 @@
 </svelte:head>
 
 <div class="container">
-  <header>
-    <h1>Sleepover</h1>
-    <p class="tagline">Compete on sleep quality with your Oura Ring</p>
+  <header class="hero card">
+    <div class="hero-content">
+      <div class="hero-title">
+        <span class="moon">🌙</span>
+        <h1>Sleepover</h1>
+      </div>
+      <p class="tagline">Compete on sleep quality with your Oura Ring</p>
 
-    <nav>
-      {#if data.user}
-        <a href="/profile">My Profile</a>
-      {:else}
-        <a href="/login" class="cta">Connect Oura Ring</a>
-      {/if}
-    </nav>
+      <nav class="hero-actions">
+        {#if data.user}
+          <a href="/profile" class="btn btn-secondary">My Profile</a>
+        {:else}
+          <a href="/login" class="btn btn-primary">Connect Oura Ring</a>
+        {/if}
+      </nav>
+    </div>
   </header>
 
-  <section class="leaderboard-section">
+  <section class="leaderboard-section card">
     <h2>{formatDay(data.day)} Leaderboard</h2>
 
     {#if data.userRank}
@@ -98,92 +103,108 @@
 </div>
 
 <style>
-  .container {
-    max-width: 600px;
-    margin: 0 auto;
-    padding: 1rem;
-  }
-
-  header {
+  .hero {
+    position: relative;
     text-align: center;
     margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at top, rgba(122, 215, 255, 0.25), transparent 55%);
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .moon {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 12px rgba(122, 215, 255, 0.5));
   }
 
   h1 {
-    font-size: 2.5rem;
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.15rem;
   }
 
   .tagline {
-    color: #666;
-    margin-bottom: 1rem;
+    margin-bottom: 1.5rem;
   }
 
-  nav a {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    color: #0066cc;
-    text-decoration: none;
+  .hero-actions {
+    display: flex;
+    justify-content: center;
+    gap: var(--space-md);
+    flex-wrap: wrap;
   }
 
-  nav a.cta {
-    background: #0066cc;
-    color: white;
-    border-radius: 4px;
-  }
-
-  h2 {
+  .leaderboard-section h2 {
     margin-bottom: 1rem;
   }
 
   .your-rank {
-    background: #e0f0ff;
+    background: rgba(122, 215, 255, 0.12);
+    border: 1px solid rgba(122, 215, 255, 0.3);
     padding: 0.75rem 1rem;
-    border-radius: 4px;
+    border-radius: var(--radius-md);
     margin-bottom: 1rem;
+    color: var(--color-text);
   }
 
   .empty {
     text-align: center;
     padding: 2rem;
-    color: #666;
-  }
-
-  .empty a {
-    color: #0066cc;
+    color: var(--color-text-muted);
   }
 
   .leaderboard {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.75rem;
   }
 
   .leaderboard-entry {
     display: grid;
-    grid-template-columns: 60px 1fr 60px;
+    grid-template-columns: 70px 1fr 80px;
     gap: 1rem;
     align-items: center;
-    padding: 1rem;
-    background: #f9f9f9;
-    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    background: rgba(12, 18, 34, 0.7);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: var(--radius-md);
     text-decoration: none;
     color: inherit;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.2s, border-color 0.2s;
   }
 
   .leaderboard-entry:hover {
-    background: #f0f0f0;
+    background: rgba(24, 35, 62, 0.85);
+    transform: translateY(-1px);
+    border-color: rgba(122, 215, 255, 0.4);
   }
 
   .leaderboard-entry.is-user {
-    background: #e0f0ff;
+    background: rgba(122, 215, 255, 0.12);
+    border-color: rgba(122, 215, 255, 0.35);
   }
 
   .rank {
-    font-size: 1.25rem;
-    font-weight: bold;
-    color: #666;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
   }
 
   .name {
@@ -194,17 +215,25 @@
   }
 
   .you-badge {
-    font-size: 0.75rem;
-    background: #0066cc;
-    color: white;
-    padding: 0.125rem 0.375rem;
-    border-radius: 4px;
-    font-weight: normal;
+    font-size: 0.7rem;
+    background: rgba(246, 193, 119, 0.2);
+    color: var(--color-accent);
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(246, 193, 119, 0.4);
+    font-weight: 600;
   }
 
   .score {
-    font-size: 1.5rem;
-    font-weight: bold;
+    font-size: 1.6rem;
+    font-weight: 700;
     text-align: right;
+  }
+
+  @media (max-width: 640px) {
+    .leaderboard-entry {
+      grid-template-columns: 60px 1fr 60px;
+      padding: 0.85rem 1rem;
+    }
   }
 </style>

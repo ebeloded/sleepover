@@ -20,11 +20,11 @@
 </script>
 
 <div class="sync-container">
-  <button on:click={() => sync()} disabled={syncing}>
+  <button on:click={() => sync()} disabled={syncing} class="btn btn-primary">
     {syncing ? 'Syncing...' : 'Sync Latest'}
   </button>
 
-  <button on:click={() => sync(true)} disabled={syncing} class="secondary">
+  <button on:click={() => sync(true)} disabled={syncing} class="btn btn-secondary">
     {syncing ? 'Syncing...' : 'Full Sync (30 days)'}
   </button>
 
@@ -45,31 +45,13 @@
     flex-wrap: wrap;
   }
 
-  button {
-    padding: 0.5rem 1rem;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-    background: #0066cc;
-    color: white;
-  }
-
-  button:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-  }
-
-  button.secondary {
-    background: #666;
-  }
-
   .success {
-    color: #080;
+    color: var(--color-success);
     font-size: 0.875rem;
   }
 
   .error {
-    color: #c00;
+    color: var(--color-error);
     font-size: 0.875rem;
   }
 </style>

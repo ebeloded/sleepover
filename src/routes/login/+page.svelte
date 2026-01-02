@@ -11,7 +11,7 @@
   <title>Login - Sleepover</title>
 </svelte:head>
 
-<div class="login-container">
+<div class="login-container card">
   <h1>Join Sleepover</h1>
   <p>Connect your Oura Ring to compete with others on sleep quality.</p>
 
@@ -26,7 +26,7 @@
     }}
   >
     <div class="form-group">
-      <label for="token">Oura Personal Access Token</label>
+      <label for="token" class="form-label">Oura Personal Access Token</label>
       <input
         type="password"
         id="token"
@@ -34,8 +34,9 @@
         placeholder="XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX"
         required
         disabled={loading}
+        class="form-input"
       />
-      <small>
+      <small class="form-hint">
         Get your token from
         <a href="https://cloud.ouraring.com/personal-access-tokens" target="_blank" rel="noopener">
           cloud.ouraring.com
@@ -44,7 +45,7 @@
     </div>
 
     <div class="form-group">
-      <label for="displayName">Display Name</label>
+      <label for="displayName" class="form-label">Display Name</label>
       <input
         type="text"
         id="displayName"
@@ -54,15 +55,16 @@
         minlength="2"
         maxlength="30"
         disabled={loading}
+        class="form-input"
       />
-      <small>This will be shown on the leaderboard</small>
+      <small class="form-hint">This will be shown on the leaderboard</small>
     </div>
 
     {#if form?.error}
-      <div class="error">{form.error}</div>
+      <div class="form-error">{form.error}</div>
     {/if}
 
-    <button type="submit" disabled={loading}>
+    <button type="submit" disabled={loading} class="btn btn-primary btn-block">
       {loading ? 'Connecting...' : 'Connect Oura Ring'}
     </button>
   </form>
@@ -70,9 +72,8 @@
 
 <style>
   .login-container {
-    max-width: 400px;
-    margin: 2rem auto;
-    padding: 2rem;
+    max-width: 460px;
+    margin: 2.5rem auto;
   }
 
   h1 {
@@ -80,68 +81,6 @@
   }
 
   p {
-    color: #666;
     margin-bottom: 2rem;
-  }
-
-  .form-group {
-    margin-bottom: 1.5rem;
-  }
-
-  label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-weight: 500;
-  }
-
-  input {
-    width: 100%;
-    padding: 0.75rem;
-    border: 1px solid #ddd;
-    border-radius: 4px;
-    font-size: 1rem;
-  }
-
-  input:disabled {
-    background: #f5f5f5;
-  }
-
-  small {
-    display: block;
-    margin-top: 0.25rem;
-    color: #888;
-  }
-
-  small a {
-    color: #0066cc;
-  }
-
-  .error {
-    padding: 0.75rem;
-    background: #fee;
-    border: 1px solid #fcc;
-    border-radius: 4px;
-    color: #c00;
-    margin-bottom: 1rem;
-  }
-
-  button {
-    width: 100%;
-    padding: 0.75rem;
-    background: #0066cc;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    font-size: 1rem;
-    cursor: pointer;
-  }
-
-  button:disabled {
-    background: #ccc;
-    cursor: not-allowed;
-  }
-
-  button:hover:not(:disabled) {
-    background: #0055aa;
   }
 </style>

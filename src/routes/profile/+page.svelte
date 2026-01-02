@@ -17,8 +17,11 @@
 </svelte:head>
 
 <div class="profile-container">
-  <header>
-    <h1>Welcome, {data.user.display_name}</h1>
+  <header class="page-header card">
+    <div>
+      <p class="eyebrow">Good evening</p>
+      <h1>Welcome, {data.user.display_name}</h1>
+    </div>
     <SyncButton />
   </header>
 
@@ -38,14 +41,14 @@
     </div>
   </section>
 
-  <section class="history">
+  <section class="history panel">
     <h2>Sleep History</h2>
     <SleepHistory records={data.sleepRecords} />
   </section>
 
   <section class="actions">
     <form action="/logout" method="POST">
-      <button type="submit" class="logout-btn">Disconnect Oura</button>
+      <button type="submit" class="btn btn-danger">Disconnect Oura</button>
     </form>
   </section>
 </div>
@@ -57,7 +60,7 @@
     padding: 1rem;
   }
 
-  header {
+  .page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -68,6 +71,14 @@
 
   h1 {
     margin: 0;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.35rem;
   }
 
   h2 {
@@ -82,16 +93,17 @@
   }
 
   .stat-card {
-    background: #f5f5f5;
+    background: rgba(12, 18, 34, 0.7);
     padding: 1.5rem;
-    border-radius: 8px;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(148, 163, 184, 0.15);
     text-align: center;
   }
 
   .stat-card .label {
     display: block;
     font-size: 0.875rem;
-    color: #666;
+    color: var(--color-text-muted);
     margin-bottom: 0.5rem;
   }
 
@@ -104,19 +116,6 @@
   .actions {
     margin-top: 3rem;
     padding-top: 2rem;
-    border-top: 1px solid #eee;
-  }
-
-  .logout-btn {
-    padding: 0.5rem 1rem;
-    background: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 4px;
-    cursor: pointer;
-  }
-
-  .logout-btn:hover {
-    background: #c82333;
+    border-top: 1px solid var(--color-border);
   }
 </style>

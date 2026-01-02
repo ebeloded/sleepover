@@ -16,8 +16,11 @@
 </svelte:head>
 
 <div class="profile-container">
-  <header>
-    <h1>{data.user.display_name}</h1>
+  <header class="page-header card">
+    <div>
+      <p class="eyebrow">Sleep profile</p>
+      <h1>{data.user.display_name}</h1>
+    </div>
   </header>
 
   <section class="stats-grid">
@@ -32,7 +35,7 @@
     />
   </section>
 
-  <section class="history">
+  <section class="history panel">
     <h2>Sleep History</h2>
     <SleepHistory records={data.sleepRecords} />
   </section>
@@ -45,12 +48,20 @@
     padding: 1rem;
   }
 
-  header {
+  .page-header {
     margin-bottom: 2rem;
   }
 
   h1 {
     margin: 0;
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-bottom: 0.35rem;
   }
 
   h2 {

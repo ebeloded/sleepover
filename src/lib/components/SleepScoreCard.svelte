@@ -4,10 +4,10 @@
   export let day: string | undefined = undefined;
 
   function getScoreColor(s: number): string {
-    if (s >= 85) return '#22c55e'; // green
-    if (s >= 70) return '#eab308'; // yellow
-    if (s >= 50) return '#f97316'; // orange
-    return '#ef4444'; // red
+    if (s >= 85) return '#4ade80'; // green
+    if (s >= 70) return '#facc15'; // yellow
+    if (s >= 50) return '#fb923c'; // orange
+    return '#f87171'; // red
   }
 
   function formatDay(d: string): string {
@@ -39,36 +39,41 @@
 
 <style>
   .score-card {
-    background: #f5f5f5;
-    padding: 1.5rem;
-    border-radius: 8px;
+    background: rgba(12, 18, 34, 0.7);
+    padding: 1.6rem;
+    border-radius: var(--radius-md);
+    border: 1px solid rgba(148, 163, 184, 0.15);
     text-align: center;
+    min-height: 140px;
   }
 
   .label {
     display: block;
-    font-size: 0.875rem;
-    color: #666;
-    margin-bottom: 0.5rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+    margin-bottom: 0.75rem;
   }
 
   .score {
     display: block;
     font-size: 3rem;
-    font-weight: bold;
+    font-weight: 700;
     line-height: 1;
+    text-shadow: 0 0 18px rgba(122, 215, 255, 0.2);
   }
 
   .day {
     display: block;
     font-size: 0.75rem;
-    color: #888;
-    margin-top: 0.25rem;
+    color: var(--color-text-muted);
+    margin-top: 0.35rem;
   }
 
   .no-data {
     display: block;
-    font-size: 1.5rem;
-    color: #999;
+    font-size: 1.4rem;
+    color: var(--color-text-muted);
   }
 </style>

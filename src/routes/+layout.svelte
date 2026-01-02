@@ -30,21 +30,28 @@
 
 <style>
 	.navbar {
+		position: sticky;
+		top: 0;
+		z-index: 10;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		padding: var(--space-md) var(--space-lg);
 		border-bottom: 1px solid var(--color-border);
+		background: rgba(8, 12, 24, 0.7);
+		backdrop-filter: blur(16px);
 	}
 
 	.nav-brand {
-		font-size: 1.25rem;
+		font-size: 1.35rem;
 		font-weight: 600;
 		color: var(--color-text);
+		letter-spacing: 0.02em;
 	}
 
 	.nav-brand:hover {
 		text-decoration: none;
+		color: var(--color-primary);
 	}
 
 	.nav-links {
@@ -53,16 +60,29 @@
 		align-items: center;
 	}
 
+	.nav-links a {
+		color: var(--color-text-secondary);
+		font-weight: 500;
+	}
+
+	.nav-links a:hover {
+		color: var(--color-text);
+	}
+
 	.nav-link-btn {
-		background: none;
-		border: none;
-		color: var(--color-primary);
-		font-size: 1rem;
+		background: rgba(255, 255, 255, 0.06);
+		border: 1px solid rgba(148, 163, 184, 0.2);
+		color: var(--color-text);
+		font-size: 0.95rem;
+		padding: 0.35rem 0.9rem;
+		border-radius: var(--radius-full);
 		cursor: pointer;
+		transition: background 0.2s ease, transform 0.2s ease;
 	}
 
 	.nav-link-btn:hover {
-		text-decoration: underline;
+		background: rgba(255, 255, 255, 0.12);
+		transform: translateY(-1px);
 	}
 
 	main {
